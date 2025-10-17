@@ -1,0 +1,399 @@
+/* ======== RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ======== BODY ======== */
+body {
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ======== KEYFRAMES ======== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ======== HEADER ======== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    animation: fadeInDown 1s ease;
+}
+
+header.scrolled {
+    padding: 15px 5%;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+/* ======== LOGO ======== */
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    background: blue;
+    border-radius: 50%;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: fadeInLeft 1s ease;
+}
+
+.logo:hover {
+    transform: rotate(15deg) scale(1.1);
+    box-shadow: 0 0 15px rgba(34, 130, 255, 0.4);
+}
+
+/* ======== NAV DESKTOP ======== */
+.nav-desktop {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    animation: fadeInRight 1.2s ease;
+}
+
+.nav-desktop a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.nav-desktop a:hover {
+    color: blue;
+}
+
+.contact-btn {
+    background: blue;
+    padding: 12px 25px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.contact-btn:hover {
+    background: transparent;
+    border-color: blue;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(34, 130, 255, 0.4);
+}
+
+/* ======== HAMBURGER ======== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 10px;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: white;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ======== MOBILE NAV ======== */
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(8px);
+    transition: right 0.4s ease;
+    z-index: 999;
+}
+
+.mobile-nav.active {
+    right: 0;
+}
+
+.mobile-nav a {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    margin: 15px 0;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.mobile-nav a:hover {
+    color: blue;
+}
+
+/* ======== HERO ======== */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 150px 5% 50px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 600px;
+    animation: fadeInLeft 1s ease;
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+    color: blue;
+}
+
+.hero-text h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    animation: fadeInUp 1.2s ease;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    animation: fadeInUp 1.4s ease;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: blue;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    animation: fadeInUp 1.6s ease;
+}
+
+.buttons a {
+    text-decoration: none;
+    background: blue;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.buttons a:hover {
+    background: transparent;
+    border: 2px solid blue;
+    box-shadow: 0 5px 15px rgba(34, 130, 255, 0.4);
+}
+
+/* Imagen animada */
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    animation: fadeInRight 1.2s ease;
+}
+
+.hero-image {
+    max-width: 350px;
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(34, 130, 255, 0.4);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 900px) {
+    .nav-desktop {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 130px;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+        width: 250px;
+    }
+}
+
+/* ======== SECCIONES ======== */
+.section {
+    padding: 120px 8%;
+    text-align: center;
+    background-color: #000;
+    color: #fff;
+}
+
+.section h2 {
+    font-size: 36px;
+    color: blue;
+    margin-bottom: 25px;
+    animation: fadeInDown 1s ease;
+}
+
+.section p {
+    font-size: 18px;
+    color: #ccc;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+    animation: fadeInUp 1.2s ease;
+}
+
+/* ======== TARJETAS ======== */
+.services, .projects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: #111;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 25px;
+    width: 280px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: blue;
+    box-shadow: 0 0 20px rgba(34, 130, 255, 0.4);
+}
+
+.card i {
+    font-size: 40px;
+    color: blue;
+    margin-bottom: 15px;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* ======== FORMULARIO ======== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 40px auto 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: #111;
+    border: 2px solid #333;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: blue;
+}
+
+.contact-form button {
+    background: blue;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: transparent;
+    border: 2px solid blue;
+    box-shadow: 0 0 15px rgba(34, 130, 255, 0.4);
+}
+
+/* ======== EFECTO FADE AL SCROLL ======== */
+.fade-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
